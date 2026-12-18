@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | ShopSphere</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <main class="auth-page">
+
+        <section class="auth-container">
+
+            <!-- BRAND LOGO -->
+            <a href="index.html" class="auth-logo">
+                Shop<span>Sphere</span>
+            </a>
+
+            <h1>Welcome Back!</h1>
+
+            <p class="auth-subtitle">
+                Sign in to continue shopping with ShopSphere.
+            </p>
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Login to Your Account
+                </button>
+
+            </form>
+
+            <!-- REGISTER LINK -->
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="register.html">Create Account</a>
+            </p>
+
+            <a href="index.html" class="auth-back">
+                ← Back to Home
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/notifications.js"></script>
+
+</body>
+</html>

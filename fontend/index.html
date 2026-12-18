@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopSphere | Smart Shopping Starts Here</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            Shop<span>Sphere</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#products">Products</a>
+            <a href="wishlist.html">Wishlist ♥</a>
+            <a href="orders.html">My Orders</a>
+            <a href="cart.html">Cart</a>
+            <a href="admin.html" id="adminLink" class="hidden">Admin</a>
+        </nav>
+
+        <div class="nav-actions" id="authActions">
+            <a href="login.html" class="secondary-btn">Login</a>
+            <a href="register.html" class="primary-btn">Get Started</a>
+        </div>
+
+    </header>
+
+    <main class="container">
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="hero-content">
+                <p>WELCOME TO SHOPSPHERE</p>
+
+                <h1>Everything You Need. All in One Place.</h1>
+
+                <p>
+                    Discover quality products, explore great collections
+                    and enjoy a smarter shopping experience.
+                </p>
+
+                <a href="#products" class="primary-btn">
+                    Explore Products →
+                </a>
+            </div>
+        </section>
+
+        <!-- PRODUCTS SECTION -->
+        <section class="page-section" id="products">
+
+            <div class="section-heading">
+                <div>
+                    <p class="product-category">OUR COLLECTION</p>
+                    <h2>Explore Products</h2>
+                </div>
+
+                <span class="text-muted">Find your next favourite.</span>
+            </div>
+
+            <div class="filter-bar">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search products..."
+                >
+
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Home">Home</option>
+                </select>
+
+            </div>
+
+            <div class="product-grid" id="productContainer">
+                <p>Loading products...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h3>ShopSphere</h3>
+        <p>Smart shopping. Quality products. Better experiences.</p>
+        <p>© 2026 ShopSphere. All rights reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/products.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const user = AuthStorage.getUser();
+            const actions = document.getElementById("authActions");
+            const adminLink = document.getElementById("adminLink");
+
+            if (user) {
+                const safeName = user.fullName.replace(/[&<>"']/g, "");
+
+                const greeting = user.role === "ADMIN"
+                    ? "Welcome back, ShopSphere Admin"
+                    : `Welcome back, ${safeName}`;
+
+                actions.innerHTML = `
+                    <span class="welcome-user">${greeting}</span>
+                    <button class="secondary-btn" onclick="logout()">Logout</button>
+                `;
+
+                if (user.role === "ADMIN") {
+                    adminLink.classList.remove("hidden");
+                }
+            }
+        });
+    </script>
+
+    <script src="js/notifications.js"></script>
+
+</body>
+</html>

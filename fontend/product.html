@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Details | ShopSphere</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .product-detail-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .product-detail-image {
+            width: 100%;
+            height: 430px;
+            object-fit: contain;
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .product-detail-info {
+            padding: 25px;
+        }
+
+        .product-detail-info h1 {
+            margin: 12px 0;
+            color: #14243b;
+        }
+
+        .detail-price {
+            font-size: 28px;
+            font-weight: 700;
+            color: #3985f7;
+            margin: 20px 0;
+        }
+
+        .detail-description {
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .detail-stock {
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .quantity-input {
+            width: 100px;
+            padding: 12px;
+            border: 1px solid #dbe2ea;
+            border-radius: 8px;
+            margin: 10px 0 20px;
+        }
+
+        @media (max-width: 768px) {
+            .product-detail-layout {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .product-detail-image {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            Shop<span>Sphere</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="wishlist.html">Wishlist ♥</a>
+            <a href="cart.html">Cart</a>
+            <a href="orders.html">My Orders</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="login.html" class="secondary-btn">Login</a>
+        </div>
+
+    </header>
+
+    <!-- PRODUCT DETAILS -->
+    <main class="container page-section">
+
+        <div class="section-heading">
+            <div>
+                <p class="product-category">EXPLORE OUR COLLECTION</p>
+                <h2>Product Details</h2>
+            </div>
+
+            <a href="index.html" class="secondary-btn">
+                ← Continue Shopping
+            </a>
+        </div>
+
+        <section id="productDetails">
+            <p>Loading product details...</p>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h3>ShopSphere</h3>
+        <p>Smart shopping. Quality products. Better experiences.</p>
+        <p>© 2026 ShopSphere. All rights reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+
+    <script>
+        let currentProduct = null;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            loadProductDetails();
+        });
+
+        async function loadProductDetails() {
+            const container = document.getElementById("productDetails");
+
+            const params = new URLSearchParams(window.location.search);
+            const productId = params.get("id");
+
+            if (!productId || !/^\d+$/.test(productId)) {
+                container.innerHTML = `
+                    <div class="panel">
+                        <h3>Product not found</h3>
+                        <p>Please select a valid product.</p>
+                        <a href="index.html" class="primary-btn">
+                            Back to Home
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            try {
+                const product = await API.get(`/products/${productId}`);
+
+                if (!product || !product.id) {
+                    throw new Error("Product not found.");
+                }
+
+                currentProduct = product;
+
+                renderProductDetails(product);
+
+            } catch (error) {
+                container.innerHTML = `
+                    <div class="panel">
+                        <h3>Unable to load product</h3>
+                        <p>${escapeProductHTML(error.message)}</p>
+                        <a href="index.html" class="primary-btn">
+                            Back to Home
+                        </a>
+                    </div>
+                `;
+            }
+        }
+
+        function renderProductDetails(product) {
+            const container = document.getElementById("productDetails");
+
+            const imageUrl = product.imageUrl || "";
+
+            const stock = Number(product.stockQuantity) || 0;
+
+            container.innerHTML = `
+                <div class="product-detail-layout">
+
+                    <div class="panel">
+                        <img
+                            id="detailProductImage"
+                            class="product-detail-image"
+                            src="${escapeProductHTML(imageUrl)}"
+                            alt="${escapeProductHTML(product.name)}"
+                        >
+                    </div>
+
+                    <div class="panel product-detail-info">
+
+                        <p class="product-category">
+                            ${escapeProductHTML(product.category || "General")}
+                        </p>
+
+                        <h1>
+                            ${escapeProductHTML(product.name)}
+                        </h1>
+
+                        <p class="detail-description">
+                            ${escapeProductHTML(product.description || "Discover this product from ShopSphere.")}
+                        </p>
+
+                        <p class="detail-price">
+                            ₹${Number(product.price).toLocaleString("en-IN")}
+                        </p>
+
+                        <p class="detail-stock">
+                            ${
+                                stock > 0
+                                ? `In Stock: ${stock} units`
+                                : "Currently Out of Stock"
+                            }
+                        </p>
+
+                        <label for="productQuantity">
+                            Select Quantity
+                        </label>
+
+                        <br>
+
+                        <input
+                            type="number"
+                            id="productQuantity"
+                            class="quantity-input"
+                            value="1"
+                            min="1"
+                            max="${stock}"
+                            ${stock <= 0 ? "disabled" : ""}
+                        >
+
+                        <br>
+
+                        <button
+                            type="button"
+                            id="addToCartBtn"
+                            class="primary-btn full-width"
+                            ${stock <= 0 ? "disabled" : ""}
+                        >
+                            ${stock > 0 ? "Add to Cart" : "Out of Stock"}
+                        </button>
+
+                    </div>
+
+                </div>
+            `;
+
+            const image = document.getElementById("detailProductImage");
+
+            image.addEventListener("error", () => {
+                image.src = "https://placehold.co/600x600?text=Product+Image";
+            }, { once: true });
+
+            document
+                .getElementById("addToCartBtn")
+                .addEventListener("click", addProductToCart);
+        }
+
+        async function addProductToCart() {
+            if (!currentProduct) {
+                return;
+            }
+
+            const quantityInput = document.getElementById("productQuantity");
+            const quantity = Number(quantityInput.value);
+
+            const stock = Number(currentProduct.stockQuantity);
+
+            if (
+                !Number.isInteger(quantity) ||
+                quantity < 1 ||
+                quantity > stock
+            ) {
+                if (typeof showNotification === "function") {
+                    showNotification("Please enter a valid quantity.", "error");
+                } else {
+                    alert("Please enter a valid quantity.");
+                }
+                return;
+            }
+
+            requireLogin();
+
+            const button = document.getElementById("addToCartBtn");
+            button.disabled = true;
+            button.textContent = "Adding...";
+
+            try {
+                await API.post("/cart", {
+                    productId: currentProduct.id,
+                    quantity: quantity
+                });
+
+                window.location.href = "cart.html";
+
+            } catch (error) {
+                if (typeof showNotification === "function") {
+                    showNotification(error.message, "error");
+                } else {
+                    alert(error.message);
+                }
+
+                button.disabled = false;
+                button.textContent = "Add to Cart";
+            }
+        }
+
+        function escapeProductHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, character => {
+                const entities = {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                };
+
+                return entities[character];
+            });
+        }
+    </script>
+
+    <script src="js/notifications.js"></script>
+
+</body>
+</html>

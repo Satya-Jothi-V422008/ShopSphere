@@ -1,0 +1,156 @@
+
+/* TABLETS */
+
+@media (max-width: 992px) {
+    .container {
+        width: 92%;
+    }
+
+    .navbar {
+        padding: 15px 4%;
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        gap: 16px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero {
+        padding: 45px 6%;
+    }
+
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* MOBILE PHONES */
+
+@media (max-width: 600px) {
+    .navbar {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .nav-actions {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .page-section {
+        padding: 30px 0;
+    }
+
+    .hero {
+        min-height: 300px;
+        padding: 35px 25px;
+        margin-top: 20px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .product-card img {
+        height: 230px;
+    }
+
+    .filter-bar {
+        flex-direction: column;
+    }
+
+    .filter-bar input,
+    .filter-bar select {
+        width: 100%;
+    }
+
+    .panel,
+    .cart-card,
+    .order-card,
+    .admin-card {
+        padding: 17px;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+    }
+
+    .order-header,
+    .order-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .order-product {
+        flex-wrap: wrap;
+    }
+
+    .admin-product-row,
+    .admin-order-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-order-row select,
+    .admin-order-row button {
+        width: 100%;
+    }
+
+    .product-detail-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .product-detail-info h1 {
+        font-size: 25px;
+    }
+
+    .auth-container {
+        padding: 28px 22px;
+    }
+
+    .footer {
+        padding: 30px 20px;
+    }
+}
